@@ -26,7 +26,7 @@ from scipy.optimize import brentq
 K_THEORY = {
     "pinned-pinned": 1.0,
     "fixed-free": 2.0,
-    "fixed-pinned": 0.6992,   # 4.4934 / (2 pi) -> tan(kL) = kL
+    "fixed-pinned": 0.6992,   # pi / 4.4934, first root of tan(kL) = kL
     "fixed-fixed": 0.5,
 }
 
