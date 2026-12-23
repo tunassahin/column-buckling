@@ -29,7 +29,7 @@ Euler's stress grows without limit as S → 0, but a short column yields before 
 
     σ_cr = Sy − (Sy S / 2π)² / E
 
-is chosen so that it equals Sy at S = 0 and touches Euler's curve **with the same value and slope** at
+is chosen so that it equals Sy at S = 0 and touches Euler's curve with the same value and slope at
 
     S₁ = √(2π² E / Sy)        where σ_cr = Sy / 2
 
@@ -47,8 +47,8 @@ The term e c / r² is the eccentricity ratio. The load at which σ_max reaches S
 
 For a solid round bar, A = πd²/4 and r = d/4. Required capacity Pcr = n·P.
 
-- **Euler:** Pcr = π³ E d⁴ / (64 (KL)²)  →  d = [64 Pcr (KL)² / (π³ E)]^¼
-- **Johnson:** Pcr = (πd²/4) Sy − Sy² (KL)² / (π E)  →  d² = 4 Pcr / (π Sy) + 4 Sy (KL)² / (π² E)
+- Euler: Pcr = π³ E d⁴ / (64 (KL)²)  →  d = [64 Pcr (KL)² / (π³ E)]^¼
+- Johnson: Pcr = (πd²/4) Sy − Sy² (KL)² / (π E)  →  d² = 4 Pcr / (π Sy) + 4 Sy (KL)² / (π² E)
 
 Try Euler first; if the resulting KL/r is below S₁, the column is intermediate and Johnson's equation gives the diameter instead.
 
@@ -58,10 +58,10 @@ Each element has nodes with deflection w and rotation θ, and cubic Hermite shap
 
     Π = ½ ∫ EI (w'')² dx − ½ P ∫ (w')² dx
 
-The first integral gives the usual beam stiffness K_e (EI/h³ times the 12, 6h, 4h², 2h² matrix). The second gives the **geometric stiffness** K_g (1/30h times the 36, 3h, 4h², −h² matrix). Buckling is where the stiffness against a sideways disturbance vanishes:
+The first integral gives the usual beam stiffness K_e (EI/h³ times the 12, 6h, 4h², 2h² matrix). The second gives the geometric stiffness K_g (1/30h times the 36, 3h, 4h², −h² matrix). Buckling is where the stiffness against a sideways disturbance vanishes:
 
     (K_e − P K_g) φ = 0
 
 a generalized eigenvalue problem solved with `scipy.linalg.eigh`. The smallest eigenvalue is the critical load and its eigenvector is the mode shape. Boundary conditions remove the fixed DOFs before solving.
 
-Hermite elements interpolate w exactly for cubic polynomials, and the eigenvalue error converges at **h⁴**. The tests check that rate directly (2 → 4 → 8 elements). Because EI can differ per element, stepped or tapered columns cost nothing extra.
+Hermite elements interpolate w exactly for cubic polynomials, and the eigenvalue error converges at h⁴. The tests check that rate directly (2 → 4 → 8 elements). Because EI can differ per element, stepped or tapered columns cost nothing extra.
